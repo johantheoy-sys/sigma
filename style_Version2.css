@@ -1,0 +1,79 @@
+:root{
+  --bg:#fff7f9;
+  --accent:#e63946;
+  --muted:#6b6b6b;
+  --card:#fff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg, var(--bg), #ffecec);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container{
+  width:min(720px,94%);
+  background:var(--card);
+  padding:2.25rem;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  text-align:center;
+}
+
+h1{ color:var(--accent); margin:0 0 .5rem; }
+.subtitle{ color:var(--muted); margin:0 0 1.5rem; }
+
+.buttons{ display:flex; gap:1rem; justify-content:center; margin-bottom:1rem; }
+.btn{
+  padding:.75rem 1.25rem;
+  border-radius:8px;
+  border:0;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.yes{ background:var(--accent); color:#fff; }
+.btn.no{ background:#eee; color:#333; }
+
+.status{ margin-top:1rem; color:var(--muted); min-height:1.4em; }
+
+.modal{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.5);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s ease;
+}
+.modal[aria-hidden="false"]{
+  opacity:1;
+  pointer-events:auto;
+}
+.modal-content{
+  background:#fff;
+  padding:1.5rem;
+  width:min(720px,92%);
+  max-width:720px;
+  border-radius:10px;
+  position:relative;
+}
+.close{
+  position:absolute;
+  right:.5rem;
+  top:.4rem;
+  background:transparent;
+  border:0;
+  font-size:1.25rem;
+  cursor:pointer;
+}
+.letter{ text-align:left; color:#222; }
+.letter h2{ margin:0 0 .5rem; color:var(--accent) }
+.letter p{ margin:.5rem 0; line-height:1.45; }
+.signature{ text-align:right; margin-top:1rem; font-style:italic; color:var(--muted) }
